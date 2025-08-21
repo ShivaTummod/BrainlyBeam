@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Product Filter</title>
+</head>
+<body>
+    <h2>Product List (Dynamic Filter)</h2>
+
+    <form method="get">
+        Min Price: <input type="number" name="min_price" value="{{ request.GET.min_price }}">
+        Max Price: <input type="number" name="max_price" value="{{ request.GET.max_price }}">
+        Name: <input type="text" name="name" value="{{ request.GET.name }}">
+        Size: <input type="number" name="size" value="{{ request.GET.size }}">
+        <button type="submit">Filter</button>
+    </form>
+
+    <ul>
+    {% for product in products %}
+        <li>{{ product.name }} - ₹{{ product.price }} (Size: {{ product.size }})</li>
+    {% empty %}
+        <li>No products found</li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
